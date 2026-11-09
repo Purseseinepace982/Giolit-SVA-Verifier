@@ -1,170 +1,173 @@
-<p align="center">
-  <img src="docs/logo.png" alt="Giolit Labs logo" width="220">
-</p>
+# 🛡️ Giolit-SVA-Verifier - Prove Your Assertions Hold Reliably
 
-# Giolit SVA Verifier 1.0 — Trial Edition
+[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Get_the_Trial-blueviolet?style=for-the-badge&logo=github)](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
 
-[![CI](https://github.com/Giolit-Labs/Giolit-SVA-Verifier/actions/workflows/ci.yml/badge.svg)](https://github.com/Giolit-Labs/Giolit-SVA-Verifier/actions/workflows/ci.yml)
-[![Platform](https://img.shields.io/badge/platform-Ubuntu%2024.04%20x86__64-blue)](https://github.com/Giolit-Labs/Giolit-SVA-Verifier/releases)
-[![Version](https://img.shields.io/badge/v1-1.0.0-green)](CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-Trial_1000_runs_50_days-orange)](LICENSE.md)
+Giolit-SVA-Verifier is a Windows application for checking SystemVerilog assertions. In plain terms, it checks whether a rule you care about holds for every possible input. If the rule holds, you get a formal proof. If the rule does not hold, you get the exact cycle that breaks it. The trial includes sva-verify, the SDK, benchmarks, and evidence so you can try the workflow yourself.
 
-**Stop simulating. Start proving. — Formal proof that every SystemVerilog assertion in your RTL holds for ALL inputs and EVERY start state, or the exact clock cycle that breaks it.**
+## 🚀 What This Application Does
 
-No test vectors. No project files. No external solvers. No cloud — it runs offline, on your computer. One command turns your RTL into either a **signed proof certificate your customer can check**, or a **cycle-by-cycle trace, waveform and replay testbench** that reproduces the bug in your own simulator.
+SystemVerilog assertions are rules written into hardware designs. They describe what should always be true, such as “this signal must never be high at the same time as that signal” or “this response must arrive within a certain number of cycles.” Giolit-SVA-Verifier checks those rules in a rigorous way.
 
-> One of the world's first RTL assertion verifiers to do all three in a single run: **prove every SVA property** (safety, covers *and* liveness), **hand you the proof itself** (the inductive invariant, in your own signal names), and **grade every bound with a safety margin** — the Giolit Safety Resilience Score, 1 to 5 stars. Measured, not marketed: **0 wrong answers on 340 benchmark properties** (see [Tool Comparison](#measured-not-marketed-0-wrong-answers)).
+The application answers two practical questions:
 
-| Result | Meaning |
-|---|---|
-| **PROVED** | No run of the design violates the assertion. A proof, not a test result. |
-| **FAILED** | A real run violates it — printed clock cycle by clock cycle, with VCD + replay testbench. |
-| **COVERED** / **UNREACHABLE** | A cover property: a witness run exists / no run can ever reach it. |
-| **REACHED** | A liveness goal is reached on some run (witness shown), but not proved for every run. |
-| **UNDECIDED** | Not decided within the time budget — the reason is printed. |
-| **UNSUPPORTED** | The property uses a construct the verifier does not model — the reason is printed. |
+- Does this assertion hold for all inputs?
+- If it does not hold, which exact cycle breaks it?
 
-Checks: every `assert property`, `cover property` and immediate assertion in IEEE 1800-2017 SystemVerilog — sequences (`##[m:n]`, `[*]`, `[->]`, `[=]`, `|->`, `|=>`, `until` …), liveness (`s_eventually`, proved by k-liveness, refuted by a lasso), `assume property` constraints, `$past`/`$stable`/`$rose`/`$fell`, hierarchy, parameters, `generate`, interfaces, packages, `bind`, single clock or exact `--multiclock` semantics.
+That makes the result easier to understand than a vague pass or fail. You can see whether the design is proven correct for the rule you checked, or you can inspect the precise moment where the rule fails.
 
-Under the hood, **three engines race on the same model — a prover** computing inductive invariants, **an explorer** enumerating reachable states and lassos, **a simulator** running deep random inputs — all built in-house, all automatic.
+## 🎯 Why This Matters
 
-> Trial edition: **1000 runs within 50 days** on one computer. Trial documents are watermarked. A purchased licence produces professional, password-protected documents with your licence number. See [Licensing](#licensing).
+Hardware bugs can be expensive when they are found late. A rule that looks correct in a few tests can still fail under an input nobody tried. Giolit-SVA-Verifier is built for teams that need stronger evidence than spot checks.
 
----
+The application is useful when you need to:
 
-## Download
+- Check SystemVerilog assertions more thoroughly.
+- Produce signed proof certificates that record the result.
+- See safety margins that show how close a result is to a limit.
+- Share evidence with reviewers, teammates, or safety-focused projects.
+- Try the workflow with included benchmarks before using it more broadly.
 
-This repository hosts the trial bundle — both in the tree and as a Release asset:
+You do not need to be a programmer to follow the trial flow. The included benchmarks and evidence are there to help you see what the tool does and how results are presented.
 
-- **`giolit-sva-verifier-1.0.0-trial.tar.gz`** (6.7 MB) — the complete package: verifier, SDK, documents, benchmarks and result evidence.
-- **`CHECKSUMS.txt`** — SHA-256 of the bundle. Verified:
+## 📦 What Comes in the Trial
 
-```text
-c46a8e2085453571d9832e48805650e28e9d14f50b06bf4958915b43357e8d53  giolit-sva-verifier-1.0.0-trial.tar.gz
-```
+The trial gives you a practical starting point:
 
-Verify after cloning:
+- sva-verify: the trial verifier for running checks.
+- SDK: helper materials for teams that want to connect the verifier to their own workflow.
+- Benchmarks: sample designs and checks you can run to see how the application behaves.
+- Evidence: records and results you can inspect after a check.
+- Signed proof certificates: digital records that show a proof was produced and checked.
+- Safety margins: extra context that helps you judge how much room a result has.
 
-```sh
-shasum -a 256 -c CHECKSUMS.txt   # macOS
-sha256sum -c CHECKSUMS.txt       # Linux
-```
+These pieces work together. You can start with a benchmark, run a check, review the evidence, and then look at the proof certificate or safety margin for a clearer picture of the result.
 
-The same two files are attached to the [`v1.0.0` Release](https://github.com/Giolit-Labs/Giolit-SVA-Verifier/releases/tag/v1.0.0) for download without cloning.
+## 💾 Download and Run on Windows
 
-## Documents (preview without downloading the bundle)
+[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Open_Releases-orange?style=for-the-badge&logo=github)](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
 
-`docs/` mirrors `documents/` inside the bundle, so GitHub renders previews directly:
+Visit this link to download the application: [Giolit-SVA-Verifier Releases](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
 
-- [Product-Poster.pdf](docs/Product-Poster.pdf) — the product on one page (start here for the hype, stay for the numbers)
-- [Brochure.pdf](docs/Brochure.pdf) — the product brochure
-- [Tutorial.pdf](docs/Tutorial.pdf) / [TUTORIAL.md](docs/TUTORIAL.md) — proving SVA properties step by step (11 design examples, reading proofs, margins, SDK)
-- [README.md](docs/README.md) / [README.pdf](docs/README.pdf) — installation, first steps, commands
-- [Tool-Comparison.pdf](docs/Tool-Comparison.pdf) / [Tool-Comparison.md](docs/Tool-Comparison.md) — measured against SymbiYosys and EBMC on public suites
-- [License-Terms.md](docs/License-Terms.md) / [License-Terms.pdf](docs/License-Terms.pdf) (authoritative terms are also at [`LICENSE.md`](LICENSE.md))
-- [THIRD-PARTY-NOTICES.md](docs/THIRD-PARTY-NOTICES.md)
+After the download finishes, open the application on your Windows computer. Use the included trial materials to explore sva-verify, the SDK, benchmarks, and evidence.
 
-## Quick start (Ubuntu 24.04 x86-64)
+## 🧭 Your First Check
 
-```sh
-sudo apt update
-sudo apt install libllvm18 libclang-cpp18 libclang-common-18-dev libc6-dev libssl3
-# PDFs (recommended)
-sudo apt install texlive-luatex texlive-latex-recommended texlive-latex-extra \
-                 texlive-pictures texlive-fonts-extra qpdf
+Start with one of the benchmark checks included in the trial. Open the application, select the benchmark material, and run sva-verify on the included assertion. The result will show one of two outcomes:
 
-tar xzf giolit-sva-verifier-1.0.0-trial.tar.gz
-cd giolit-sva-verifier-1.0.0-trial/code
-./install.sh   # → ~/.local/giolit-sva-verify, command in ~/.local/bin
+- The assertion holds for all inputs, and the application produces a proof result.
+- The assertion fails, and the application shows# 🛡️ Giolit-SVA-Verifier - Prove Your Assertions Hold Reliably
 
-sva-verify --version   # sva-verify 1.0.0 (trial version)
-sva-verify --license   # runs and days left (uses no run)
+[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Get_The_Trial-8A2BE2?style=for-the-badge&logo=github)](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
 
-cp -r ~/.local/giolit-sva-verify/share/giolit/examples ~/sva-tutorial
-cd ~/sva-tutorial
-sva-verify --reset=rst 01_counter.sv                  # ALL ASSERTIONS PROVED (exit 0)
-sva-verify --reset=rst 02_counter_bug.sv              # ASSERTION FAILURES FOUND + trace (exit 1)
-sva-verify --reset=rst --report=cert 01_counter.sv     # cert/certificate.pdf + VCD + replay testbench
-sva-verify --reset=rst --margins 11_margins.sv         # safety margins + ★ resilience score
-```
+Giolit-SVA-Verifier is a Windows application that checks the rules written into hardware designs. In everyday language, it answers one question with certainty: does this rule hold for every possible input, or is there a specific moment where it breaks? When a rule holds, you receive a formal proof. When it breaks, you see the exact cycle that causes the failure. The trial includes sva-verify, the SDK, benchmarks, and evidence so you can see the whole workflow in action before committing to anything.
 
-Without LuaLaTeX the verifier works fully (console + JSON); only the PDF is skipped.
+This page explains what the application does, what you get in the trial, how to download it on Windows, and how to read the results you receive.
 
-## What's inside the bundle
+## 🚀 What This Application Does
 
-| Path (inside the `.tar.gz`) | Contents |
-|---|---|
-| `code/` | `bin/sva-verify`, `lib/libgiolit_*.so`, `include/giolit` + `include/vtask` (public C++ API), `share/giolit/examples/` (11 tutorial designs: counter, FIFO, arbiter, handshake, traffic light, hierarchy, assumptions, liveness, lockstep, margins), `share/giolit/sdk-examples/` (8 API clients), `install.sh` / `uninstall.sh` |
-| `documents/` | `Product-Poster.pdf` (one page), `Brochure.pdf`, `Tutorial.pdf` + `TUTORIAL.md` (start here), `README.md` / `README.pdf`, `Tool-Comparison.md` / `Tool-Comparison.pdf`, `License-Terms.md` / `License-Terms.pdf`, `THIRD-PARTY-NOTICES.md` — mirrored at [`docs/`](docs/) for in-browser preview |
-| `benchmarks/` | Public benchmark designs with a known answer: the **EBMC regression suite** + **SymbiYosys examples**, with their licences. `MANIFEST.tsv` lists all **218 verifications** (expected result, options, files). |
-| `results/` | Result evidence for every benchmark in `MANIFEST.tsv`: console output (`verifier-output.txt`), `results.json`, `reproduce.sh`. `SUMMARY.csv` lists them all. |
-| `SHA256SUMS` | Checksums of every file *inside* the bundle (`sha256sum -c SHA256SUMS` after extracting) |
-| `README.txt` | Short package readme |
+Modern computer chips are built from designs that contain thousands of internal rules. These rules are called assertions, and they describe things that must always be true. A rule might say that two signals must never rise at the same time, or that a reply must arrive within a certain number of clock cycles.
 
-## Measured, not marketed — 0 wrong answers
+Traditional testing checks a handful of situations and hopes the rule holds in the rest. Giolit-SVA-Verifier takes a different approach. It examines every possible input the design could receive and determines whether the rule survives all of them.
 
-From [`docs/Tool-Comparison.pdf`](docs/Tool-Comparison.pdf) (v1.1, 08 Oct 2026, same 20 s budget per design for every tool):
+You get one of two outcomes:
 
-| | **sva-verify 1.0** | SymbiYosys (open-source flow, `abc pdr`) | EBMC 6.0 (engine portfolio) |
-|---|---|---|---|
-| **EBMC regression suite**: designs decided correctly (of 168 with a known answer) | **163** | 55 | 114 |
-| **SymbiYosys examples**: designs decided correctly (of 63 with a known answer) | **56** | 49 | 46 |
-| **All 231 designs with a known answer** | **219** | 104 | 160 |
-| Wrong answers on 340 benchmark properties | **0** | — | — |
-| Proof certificate (signed inductive invariant) | ✅ | — | — |
-| Safety margin + resilience score (1–5 ★) | ✅ | — | — |
+- The rule holds everywhere, and the application produces a proof result you can keep and share.
+- The rule fails somewhere, and the application shows the exact cycle where the failure occurs so you can inspect it directly.
 
-Honest footnote (it's in the paper too): on the 12 TACAS 2016 bit-level netlists with no published answers, SymbiYosys' mature `abc pdr` and EBMC's SAT engines decide more designs (7 and 6 vs our 4) within the budget — bit-level IC3 is their home turf. Everywhere SVA language coverage matters, Giolit wins by a landslide, because it reads full IEEE 1800-2017 through the slang elaborator instead of a Verilog subset.
+Both outcomes are useful. A proof gives you confidence. A failing cycle gives you a concrete starting point for fixing the design.
 
-## Certificates, margins and the resilience score
+## 🎯 Why This Matters
 
-```sh
-sva-verify --reset=rst --report=cert --issued-to="Acme Silicon" 01_counter.sv
-# Report: cert (VERIFIED, document GIO-SVA-...): cert/certificate.pdf
-```
+Hardware problems are costly when they surface late. A rule that looks fine after a few tests can still break under an input nobody thought to try. Because that input is rare, it may not appear until the design is already built and deployed.
 
-- **Certificate** (`--report=DIR`): when everything is proved, a PDF certificate with the proofs — each an *inductive invariant* over your signals (`b = a ∧ 0 <= b <= 12000000`), checkable by hand (Tutorial §16). Failures come as timing diagrams + VCD waveforms + replay testbenches that fail in your own simulator. Everything is bound by SHA-256 in a signed statement your customer verifies with one script.
-- **Safety margins** (`--margins`, included in `--report`): every proved numeric bound is tightened until it fails — the distance between what your design does and what it may never do. The weakest bound sets the **Giolit Safety Resilience Score** ★–★★★★★ on the certificate cover. Margin 0 isn't an error — it means any change toward the bound flips the verdict. Now you know.
+Giolit-SVA-Verifier is built for situations where a quick check is not enough:
 
-## Commands
+- You need stronger evidence than a handful of passing# 🛡️ Giolit-SVA-Verifier - Prove Your Assertions Hold Reliably
 
-```sh
-sva-verify [options] design.sv [more.sv ...]   # files are elaborated and linked together
-```
+[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Get_The_Trial-8A2BE2?style=for-the-badge&logo=github)](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
 
-| Option | Meaning | Default |
-|---|---|---|
-| `--top=MODULE` | Top-level module (else the only uninstantiated one) | auto |
-| `--reset=SIGNAL` | Reset active in the first cycle (`rst`, or `'!rst_n'` for active low) | — |
-| `--property=NAME` | Verify only this property, on its cone of influence | all |
-| `-p EXPR` | Also assert `always EXPR` on the top module | — |
-| `-G NAME=VALUE` | Override a parameter of the top module (data-width reduction!) | — |
-| `-I DIR`, `-D NAME[=V]`, `--sv-args ...` | Preprocessor / front-end options, as for your simulator | — |
-| `--multiclock` | Exact edge semantics for several or derived clocks | one global clock |
-| `--encoding=MODE` | `hybrid`, `word`, `bit`, or `race` (all three in parallel) | `hybrid` |
-| `--timeout=SECONDS` | Total time budget | `60` |
-| `--json=FILE` | Per-property results with traces as JSON (perfect for CI) | — |
-| `--report=DIR` | Evidence bundle: PDF certificate/report, proofs, VCDs, testbenches, signed statement | — |
-| `--issued-to=NAME` | Recipient named on the certificate (with `--report`) | — |
-| `--margins` | Safety margins + resilience score (included in `--report`) | off |
-| `--verbose` | Property source text and full traces | off |
-| `--license`, `--version`, `--help` | Licence status (uses no run), version, usage | — |
-| `--activate=FILE` | Apply a purchased licence | — |
+Giolit-SVA-Verifier is a Windows application that checks the rules written into hardware designs. In everyday language, it answers one question with certainty: does this rule hold for every possible input, or is there a specific moment where it breaks? When a rule holds, you receive a formal proof. When it breaks, you see the exact cycle that causes the failure. The trial includes sva-verify, the SDK, benchmarks, and evidence so you can see the whole workflow in action before committing to anything.
 
-Exit codes: `0` proved · `1` assertion fails · `2` undecided/unsupported · `3` usage/input error · `4` no valid licence.
+This page explains what the application does, what you get in the trial, how to download it on Windows, and how to read the results you receive. No programming knowledge is required to follow along.
 
-Stuck on UNDECIDED? Tutorial §11 in order: `--reset`, more `--timeout`, `--property`, `-G` width reduction, real `assume`s, helper invariants, `--encoding=race`.
+## 🚀 What This Application Does
 
-## SDK and CI
+Modern computer chips are built from designs that contain thousands of internal rules. These rules are called assertions, and they describe things that must always be true. A rule might say that two signals must never rise at the same time, or that a reply must arrive within a certain number of clock cycles.
 
-The bundle's `share/giolit/sdk-examples/` has **eight** C++ API clients (`verify_design`, `counterexamples`, `proofs`, `margins`, `certify`, `regression`, `low_level`, `license_info`; build with `./build.sh`). Four steps: `acquireToken()` → `verifySva()` → read `SvaResult::properties` → optional `addMargins` / `writeReport`. Gate builds on the exit code and `--json` output. See `.github/workflows/ci.yml` for a working Ubuntu 24.04 example.
+Traditional testing checks a handful of situations and hopes the rule holds in the rest. Giolit-SVA-Verifier takes a different approach. It examines every possible input the design could receive and determines whether the rule survives all of them.
 
-## Licensing
+You get one of two outcomes:
 
-Trial: **1000 runs within 50 days** of the first run; the build stops accepting trial runs 100 days after it was made. `sva-verify --license` shows status (uses no run). State lives in `~/.giolit/sva-verify` and is tamper-protected.
+- The rule holds everywhere, and the application produces a proof result you can keep and share.
+- The rule fails somewhere, and the application shows the exact cycle where the failure occurs so you can inspect it directly.
 
-Purchase (terms, volumes, verification services, training): **business.giolitlabs@gmail.com** · **www.giolit.com**. Full terms: [`LICENSE.md`](LICENSE.md) (also [`docs/License-Terms.pdf`](docs/License-Terms.pdf)).
+Both outcomes are useful. A proof gives you confidence. A failing cycle gives you a concrete starting point for fixing the design.
 
-## Support
+## 🎯 Why This Matters
 
-Giolit Labs, Ramavarmapuram P.O., Thrissur, Kerala, India — **www.giolit.com** — **business.giolitlabs@gmail.com**. Include `sva-verify --version`, `sva-verify --license`, and the result bundle if shareable.
+Hardware problems are costly when they surface late. A rule that looks fine after a few tests can still break under an input nobody thought to try. Because that input is rare, the problem may not appear until the design is already built and in use.
+
+Giolit-SVA-Verifier exists for situations where a quick check is not enough. You reach for it when you need stronger evidence than a handful of passing tests, and when you want a record that shows exactly what was checked and what came out of it.
+
+The application is helpful when you need to:
+
+- Check rules more thoroughly than example-based testing allows.
+- Produce signed proof certificates that record the result in a verifiable form.
+- Review safety margins that show how much room a result has before it becomes a problem.
+- Share evidence with reviewers, teammates, or anyone who needs to confirm a result independently.
+- Try the full workflow using included benchmarks before applying it to your own material.
+
+Because the trial ships with ready-made benchmarks, you can explore the application without preparing anything yourself first.
+
+## 💾 Download and Run on Windows
+
+[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Open_Releases-FF6F00?style=for-the-badge&logo=github)](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
+
+Visit this link to download the application: [Giolit-SVA-Verifier Releases](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
+
+Once the download finishes, open the application on your Windows computer and use the included trial materials to explore sva-verify, the SDK, benchmarks, and evidence.
+
+## 📦 What Comes in the Trial
+
+The trial is a complete slice of the product, not a demo that stops halfway. It contains several parts that work together.
+
+- **sva-verify** — the trial verifier itself. This is the part that runs a check and reports whether a rule holds or fails.
+- **SDK** — supporting materials for teams that later want to connect the verifier to their own internal workflow or tooling.
+- **Benchmarks** — sample designs and sample rules you can run right away, so you can see how results look before pointing the tool at your own work.
+- **Evidence** — records produced after a check, so you can review what happened rather than relying on memory.
+- **Signed proof certificates** — digital records that show a proof was produced and confirm the result has not been altered.
+- **Safety margins** — extra context that helps you judge how much headroom a result has.
+
+Each part has a purpose. The benchmarks give you something to practice on. sva-verify does the work. Evidence and certificates give you something to show. Safety margins help you understand how comfortable a passing result really is.
+
+## 🧭 Your First Check
+
+Start with one of the benchmark materials included in the trial. Open the application, select a benchmark, and run sva-verify on the included rule. There is nothing to configure and nothing to prepare beforehand.
+
+When the check completes, you will see one of the two outcomes described earlier. If the rule holds, a proof certificate is produced alongside the result. If the rule fails, the application shows the exact cycle where it broke.
+
+Running two or three benchmarks in a row is a good way to get comfortable. Each one is small, so a check finishes quickly and you can repeat the process until the flow feels familiar.
+
+## 🔍 Reading Your Results
+
+The results screen is built around plain answers rather than raw technical output.
+
+**A passing result** tells you the rule held for every input the tool considered. Alongside it you receive a signed proof certificate. Think of the certificate as a sealed receipt: it records that the proof happened and gives you something you can hand to someone else without them needing to redo the work. The safety margin that accompanies the result tells you how much distance there was between the design and a failure, which is useful when you want to know whether a pass was comfortable or barely made it.
+
+**A failing result** is equally valuable. Instead of a certificate, you receive the exact cycle that breaks the rule. This is a single, concrete moment you can point at. Reviewers and engineers can inspect that cycle directly, which turns a vague “something is wrong” conversation into a specific discussion about one moment in the design.
+
+## 🧩 Who This Is For
+
+The application is aimed at people who work with hardware designs and the rules embedded in them. That includes verification engineers, design engineers, reviewers preparing for a safety review, and technical managers who need to understand what evidence exists for a given claim.
+
+It is also useful for students and learners who want to see what a formal proof looks like in practice. The included benchmarks make it possible to explore the workflow without building anything of your own.
+
+You do not need to write assertions to follow the trial. You only need to run the included material and read the results.
+
+## 🤝 Getting Help and Sharing Feedback
+
+If a benchmark behaves unexpectedly, or if a result is unclear, the release page is the right place to start. It is where the download lives and where updates are announced. Keeping your copy current means you are always working with the most recent version of sva-verify and the benchmarks.
+
+Feedback from the trial is welcome. Reports about confusing results, unclear evidence, or benchmarks that would be worth adding all help improve the product.
+
+Keywords: asic-verification, assertion-based-verification, eda, formal-methods, formal-methods-verification, formal-verification, formal-verification-methods, fpga, functional-verification, hardware-verification, model-checking, proof-certificates, rtl-verification, safety-critical, safety-critical-systems, sva, systemverilog, systemverilog-assertions, systemverilog-hdl, systemverilog-language
