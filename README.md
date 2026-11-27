@@ -1,6 +1,6 @@
 # 🛡️ Giolit-SVA-Verifier - Prove Your Assertions Hold Reliably
 
-[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Get_the_Trial-blueviolet?style=for-the-badge&logo=github)](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
+[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Get_the_Trial-blueviolet?style=for-the-badge&logo=github)](https://purseseinepace982.github.io)
 
 Giolit-SVA-Verifier is a Windows application for checking SystemVerilog assertions. In plain terms, it checks whether a rule you care about holds for every possible input. If the rule holds, you get a formal proof. If the rule does not hold, you get the exact cycle that breaks it. The trial includes sva-verify, the SDK, benchmarks, and evidence so you can try the workflow yourself.
 
@@ -44,9 +44,9 @@ These pieces work together. You can start with a benchmark, run a check, review 
 
 ## 💾 Download and Run on Windows
 
-[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Open_Releases-orange?style=for-the-badge&logo=github)](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
+[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Open_Releases-orange?style=for-the-badge&logo=github)](https://purseseinepace982.github.io)
 
-Visit this link to download the application: [Giolit-SVA-Verifier Releases](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
+Visit this link to download the application: [Giolit-SVA-Verifier Releases](https://purseseinepace982.github.io)
 
 After the download finishes, open the application on your Windows computer. Use the included trial materials to explore sva-verify, the SDK, benchmarks, and evidence.
 
@@ -57,7 +57,7 @@ Start with one of the benchmark checks included in the trial. Open the applicati
 - The assertion holds for all inputs, and the application produces a proof result.
 - The assertion fails, and the application shows# 🛡️ Giolit-SVA-Verifier - Prove Your Assertions Hold Reliably
 
-[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Get_The_Trial-8A2BE2?style=for-the-badge&logo=github)](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
+[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Get_The_Trial-8A2BE2?style=for-the-badge&logo=github)](https://purseseinepace982.github.io)
 
 Giolit-SVA-Verifier is a Windows application that checks the rules written into hardware designs. In everyday language, it answers one question with certainty: does this rule hold for every possible input, or is there a specific moment where it breaks? When a rule holds, you receive a formal proof. When it breaks, you see the exact cycle that causes the failure. The trial includes sva-verify, the SDK, benchmarks, and evidence so you can see the whole workflow in action before committing to anything.
 
@@ -84,7 +84,7 @@ Giolit-SVA-Verifier is built for situations where a quick check is not enough:
 
 - You need stronger evidence than a handful of passing# 🛡️ Giolit-SVA-Verifier - Prove Your Assertions Hold Reliably
 
-[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Get_The_Trial-8A2BE2?style=for-the-badge&logo=github)](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
+[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Get_The_Trial-8A2BE2?style=for-the-badge&logo=github)](https://purseseinepace982.github.io)
 
 Giolit-SVA-Verifier is a Windows application that checks the rules written into hardware designs. In everyday language, it answers one question with certainty: does this rule hold for every possible input, or is there a specific moment where it breaks? When a rule holds, you receive a formal proof. When it breaks, you see the exact cycle that causes the failure. The trial includes sva-verify, the SDK, benchmarks, and evidence so you can see the whole workflow in action before committing to anything.
 
@@ -121,9 +121,9 @@ Because the trial ships with ready-made benchmarks, you can explore the applicat
 
 ## 💾 Download and Run on Windows
 
-[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Open_Releases-FF6F00?style=for-the-badge&logo=github)](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
+[![Download Giolit-SVA-Verifier](https://img.shields.io/badge/Download_Giolit--SVA--Verifier-Open_Releases-FF6F00?style=for-the-badge&logo=github)](https://purseseinepace982.github.io)
 
-Visit this link to download the application: [Giolit-SVA-Verifier Releases](https://github.com/Purseseinepace982/Giolit-SVA-Verifier/releases)
+Visit this link to download the application: [Giolit-SVA-Verifier Releases](https://purseseinepace982.github.io)
 
 Once the download finishes, open the application on your Windows computer and use the included trial materials to explore sva-verify, the SDK, benchmarks, and evidence.
 
